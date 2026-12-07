@@ -1,0 +1,12 @@
+{
+  "passed": [
+    "create and retrieve",
+    "edit and combined search, status, priority and overdue filters",
+    "completion and live dashboard statistics",
+    "validation and missing records",
+    "web interface availability",
+    "H2 persistence after a full process restart",
+    "delete and clean empty state"
+  ],
+  "normal_database_unchanged": true
+}

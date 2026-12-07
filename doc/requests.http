@@ -1,0 +1,25 @@
+GET http://localhost:8080/api/info
+
+###
+GET http://localhost:8080/api/tasks/summary
+
+###
+POST http://localhost:8080/api/tasks
+Content-Type: application/json
+
+{"title":"Review SQL joins","course":"Databases","notes":"Use the fictional classroom tables","dueDate":"2027-01-02","priority":"HIGH","status":"TODO"}
+
+###
+GET http://localhost:8080/api/tasks?q=sql&status=TODO&priority=HIGH
+
+###
+GET http://localhost:8080/api/tasks?overdue=true
+
+###
+PUT http://localhost:8080/api/tasks/1
+Content-Type: application/json
+
+{"title":"Review SQL joins","course":"Databases","notes":"Examples reviewed","dueDate":"2027-01-02","priority":"HIGH","status":"DONE"}
+
+###
+DELETE http://localhost:8080/api/tasks/1
