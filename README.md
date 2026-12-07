@@ -1,0 +1,191 @@
+# Study Planner
+
+A semester project for **Team Project IT** at Vistula University.
+
+Team: **Rana Betül Karahan — 72546**, **Eyüp Ensar Demirel — 74062**.
+
+Study Planner helps a student record coursework, choose priorities, track progress
+and identify unfinished work whose due date has passed. It is a separate Java
+application and database; the earlier assignment repositories are unchanged.
+
+## Features
+
+- Create, list, inspect, edit and delete study tasks.
+- Store a course, optional notes, optional due date, priority and progress stage.
+- Complete a task or reopen it.
+- Search titles, courses and notes without case sensitivity.
+- Combine search, priority, progress and overdue-only filters.
+- Show earliest deadlines first, with undated work after dated tasks.
+- Calculate total, open, completed and overdue counts from the database.
+- Save records in H2 across application restarts.
+- Show validation errors in the browser and JSON errors in the REST API.
+
+Due dates are calendar dates. A task is overdue when its date is earlier than
+today in **Europe/Warsaw** and its status is not `DONE`. A deadline today is not
+overdue. A task without a due date is not overdue. Dashboard numbers cover all
+tasks; the list count describes the currently filtered view.
+
+The meaningful additions to basic task CRUD are deadline tracking, priorities,
+three progress stages, combined search and overdue detection.
+
+## Requirements and running locally
+
+Use **JDK 21** and **Maven 3.6.3 or later**. The first build needs an Internet
+connection to download the pinned dependencies. Python 3 is optional for the
+additional process-restart check.
+
+From the repository directory:
+
+```sh
+mvn clean verify
+mvn spring-boot:run
+```
+
+Open **http://localhost:8080/**. On Windows, `run.bat` starts the same application;
+on Linux/macOS, use `sh run.sh`. Keep the terminal open. Stop with `Ctrl+C`.
+
+The packaged application can also be started after a successful build:
+
+```sh
+java -jar target/semester-study-planner-1.0.0.jar
+```
+
+The initial database is empty. Add fictional classroom tasks through the form.
+Records are stored in `data/study-planner.mv.db`, which is excluded from Git.
+Keep the `data` directory when restarting if you want to retain your tasks.
+
+Configuration is read from process environment variables:
+
+| Variable | Default | Purpose |
+|---|---|---|
+| `PORT` | `8080` | HTTP port |
+| `SERVER_ADDRESS` | `127.0.0.1` | Bind address |
+| `DB_URL` | `jdbc:h2:file:./data/study-planner` | Persistent H2 database location |
+
+Use only fictional demonstration data. This local classroom application has no
+user authentication. It is intended for a single demonstrator on loopback.
+
+## Architecture and data
+
+```mermaid
+flowchart TD
+  A["HTML and JavaScript interface"] -->|"JSON over HTTP"| B["TaskController"]
+  B --> C["TaskService"]
+  C --> D["TaskRepository / JPA"]
+  D --> E["H2 database file"]
+```
+
+`TaskController` maps HTTP methods and validates request bodies. `TaskService`
+applies filters, sorting and overdue rules. `TaskRepository` uses Spring Data
+JPA and Hibernate to store `Task` entities in H2. `ApiErrors` provides safe
+validation and missing-record responses. The interface uses the same REST API
+as the HTTP examples. User-entered text is rendered with `textContent`.
+
+The `study_tasks` table contains an automatically generated BIGINT primary key,
+`title`, `course`, `notes`, nullable `due_date`, `priority` and `status`.
+Hibernate creates or updates the local table on startup. `database.sql` is a
+readable schema reference; it does not need to be run separately.
+
+Priority values: `LOW`, `MEDIUM`, `HIGH`.
+Progress values: `TODO`, `IN_PROGRESS`, `DONE`.
+
+The list service loads the classroom dataset and filters it in Java. This keeps
+the implementation small and easy to explain; a large multi-user deployment
+would need database-side pagination, filtering, authentication and concurrency
+control.
+
+## REST API
+
+| Method | Path | Successful response |
+|---|---|---|
+| GET | `/api/tasks` | `200`, task array |
+| GET | `/api/tasks/{id}` | `200`, one task |
+| POST | `/api/tasks` | `201`, task and `Location` header |
+| PUT | `/api/tasks/{id}` | `200`, updated task |
+| DELETE | `/api/tasks/{id}` | `204`, no body |
+| GET | `/api/tasks?q=sql&priority=HIGH&status=TODO` | `200`, combined search results |
+| GET | `/api/tasks?overdue=true` | `200`, unfinished overdue tasks |
+| GET | `/api/tasks/summary` | `200`, live totals and Warsaw date |
+| GET | `/api/info` | `200`, project name, version and team IDs |
+
+Example request:
+
+```json
+{
+  "title": "Review SQL joins",
+  "course": "Databases",
+  "notes": "Use the fictional classroom tables",
+  "dueDate": "2027-01-02",
+  "priority": "HIGH",
+  "status": "TODO"
+}
+```
+
+`notes` and `dueDate` can be omitted. For an update, send all fields you want to
+keep; `PUT` replaces the editable record. Use the actual ID returned by `POST`.
+Missing records return `404`. Invalid dates, JSON, enum/filter values, blank
+required text and excessive text lengths return `400`.
+
+Example error:
+
+```json
+{"status":404,"message":"Task not found","timestamp":"<server timestamp>"}
+```
+
+Example summary shape:
+
+```json
+{"total":3,"completed":1,"open":2,"overdue":1,"today":"<Warsaw calendar date>","timeZone":"Europe/Warsaw"}
+```
+
+The example numbers describe a possible dataset; the application calculates
+the actual values dynamically. Executable request examples are in
+[doc/requests.http](doc/requests.http).
+
+## Verification
+
+`mvn clean verify` runs six integration tests against an isolated in-memory H2
+database. They cover CRUD, combined filters, overdue boundaries, dashboard
+totals, optional fields, trimming, validation, missing records and the public
+web page. All six passed on **7 December 2026**.
+
+For a separate real-process and restart-persistence check after building:
+
+```sh
+python3 verify_runtime.py
+```
+
+On Windows, `python verify_runtime.py` works when Python is on PATH. The script
+uses a temporary database and does not change the normal planner data.
+
+## Team contributions and remaining collaboration
+
+The initial implementation, interface, tests and documentation were prepared
+by Rana (72546), with AI assistance. Eyüp's semester-project contribution and
+the corresponding reviewed and merged Pull Request are **pending**.
+The team names identify the planned team; they are not a claim that both have
+already implemented the project.
+
+A suitable distinct partner feature is a **Clear filters** button that resets
+the search, priority, progress and overdue-only controls, then reloads the list.
+The partner should implement and commit that work using their own account,
+open a Pull Request and have it reviewed and merged. Record the actual feature,
+author and merged PR URL here after it is complete. Earlier assignment PRs do
+not document collaboration in this new semester project.
+
+Both students must understand the submitted implementation. AI assistance in
+development is disclosed and does not establish individual competence.
+
+## Demonstration and Platon submission
+
+This version provides a reproducible **local demonstration**, not a public
+deployment. The lecturer must accept the local demonstration route where that
+agreement is required. Public deployment is mandatory for grades above 3.5.
+
+After the collaboration evidence and demonstration arrangements are complete,
+submit this semester project's GitHub repository URL in **Semester Project –
+Team Project IT**. If the application is deployed publicly, also include its
+working application URL. The presentation and earlier laboratory assignments
+have their own separate submission areas.
+
+Deadline: **2 January 2027, 23:59, Europe/Warsaw**.
