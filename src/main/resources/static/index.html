@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Study Planner · Vistula</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+<main>
+  <header>
+    <div><p class="eyebrow">VISTULA / SEMESTER PROJECT</p><h1>Make room for what matters.</h1><p>Plan your coursework. Keep deadlines in sight.</p></div>
+    <a class="button secondary" href="api/info">Project information ↗</a>
+  </header>
+  <p id="message" class="notice" role="status">Connecting to your planner…</p>
+  <section class="metrics" aria-label="All tasks overview">
+    <div class="metric"><strong id="total">0</strong><span>Total tasks</span></div>
+    <div class="metric"><strong id="open">0</strong><span>Open tasks</span></div>
+    <div class="metric"><strong id="completed">0</strong><span>Completed</span></div>
+    <div class="metric"><strong id="overdue">0</strong><span>Overdue · Warsaw date</span></div>
+  </section>
+  <div class="layout">
+    <aside class="panel">
+      <h2 id="form-heading">New study task</h2>
+      <form id="task-form">
+        <label for="title">Task title</label><input id="title" maxlength="200" required>
+        <label for="course">Course</label><input id="course" maxlength="100" required placeholder="e.g. Team Project IT">
+        <label for="notes">Notes <span>(optional)</span></label><textarea id="notes" rows="3" maxlength="3000"></textarea>
+        <label for="due-date">Due date <span>(optional)</span></label><input id="due-date" type="date">
+        <label for="priority">Priority</label><select id="priority"><option value="LOW">Low</option><option value="MEDIUM" selected>Medium</option><option value="HIGH">High</option></select>
+        <label for="status">Progress</label><select id="status"><option value="TODO">To do</option><option value="IN_PROGRESS">In progress</option><option value="DONE">Done</option></select>
+        <div class="actions"><button id="save" disabled>Save task</button><button type="button" class="secondary" id="cancel" hidden>Cancel edit</button></div>
+      </form>
+    </aside>
+    <section class="panel">
+      <div class="section-top"><h2>Your study plan</h2><button class="secondary" id="refresh" type="button">Refresh</button></div>
+      <form id="filters">
+        <label for="search">Search tasks, courses and notes</label><input id="search" placeholder="e.g. database">
+        <div class="filters">
+          <div><label for="filter-status">Progress</label><select id="filter-status"><option value="">All stages</option><option value="TODO">To do</option><option value="IN_PROGRESS">In progress</option><option value="DONE">Done</option></select></div>
+          <div><label for="filter-priority">Priority</label><select id="filter-priority"><option value="">All priorities</option><option value="LOW">Low</option><option value="MEDIUM">Medium</option><option value="HIGH">High</option></select></div>
+        </div>
+        <label class="check"><input type="checkbox" id="only-overdue"> Only overdue, unfinished tasks</label>
+        <button class="secondary">Apply filters</button>
+      </form>
+      <p class="muted" id="count"></p><div id="tasks"></div>
+    </section>
+  </div>
+  <footer><span>Rana Betül Karahan · 72546 / Eyüp Ensar Demirel · 74062</span><span>Study Planner · local classroom demonstration</span></footer>
+</main>
+</body>
+</html>
