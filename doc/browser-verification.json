@@ -1,0 +1,22 @@
+{
+  "source_commit": "1629ff98cb174744ee68fc2bb7751ae770b62e82",
+  "passed": [
+    "Create tasks through the real web interface and show live dashboard totals",
+    "Combined search, progress, priority and overdue filters",
+    "Eyup contribution: Clear filters resets every control and reloads all tasks",
+    "Edit a task, complete it, and reopen it through the real web interface",
+    "Delete a synthetic test task",
+    "Reject a whitespace-only task title",
+    "Reload the web interface and retrieve the saved database records",
+    "No browser JavaScript errors during the scenario"
+  ],
+  "screenshots": [
+    "01-overview.png",
+    "02-combined-filters.png",
+    "03-edit-task.png"
+  ],
+  "synthetic_data_only": true,
+  "personal_browser_profile_used": false,
+  "verified_date": "2026-12-15",
+  "browser": "Chrome Headless Shell, isolated temporary profile"
+}
