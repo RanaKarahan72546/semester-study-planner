@@ -1,0 +1,35 @@
+{
+  "verified_date": "2026-12-15",
+  "source_commit": "1629ff98cb174744ee68fc2bb7751ae770b62e82",
+  "source_files_verified": 27,
+  "java": "21.0.13.1",
+  "maven": "3.10.2",
+  "integration_tests": {
+    "tests": 6,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "cases": [
+      "rejectsInvalidInputAndMalformedFilters",
+      "combinesSearchPriorityAndStatusFilters",
+      "completeCrudLifecycle",
+      "acceptsOptionalNotesAndDateAndTrimsText",
+      "missingRecordsAndPublicPagesHaveCorrectResponses",
+      "overdueIgnoresCompletedTasksAndTodaysDeadline"
+    ]
+  },
+  "real_process_checks": {
+    "passed": [
+      "create and retrieve",
+      "edit and combined search, status, priority and overdue filters",
+      "completion and live dashboard statistics",
+      "validation and missing records",
+      "web interface availability",
+      "H2 persistence after a full process restart",
+      "delete and clean empty state"
+    ],
+    "normal_database_unchanged": true
+  },
+  "compiler_environment_note": "This runner lacks ct.sym. Maven was run with maven.compiler.release cleared and source/target set to 21. Use a full JDK 21 for the standard README command.",
+  "scope": "Backend integration tests and real-process HTTP verification. Browser screenshots are separate evidence."
+}
