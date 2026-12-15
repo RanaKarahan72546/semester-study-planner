@@ -15,6 +15,7 @@ application and database; the earlier assignment repositories are unchanged.
 - Complete a task or reopen it.
 - Search titles, courses and notes without case sensitivity.
 - Combine search, priority, progress and overdue-only filters.
+- Clear all filters and reload the full task list with one button.
 - Show earliest deadlines first, with undated work after dated tasks.
 - Calculate total, open, completed and overdue counts from the database.
 - Save records in H2 across application restarts.
@@ -149,6 +150,10 @@ database. They cover CRUD, combined filters, overdue boundaries, dashboard
 totals, optional fields, trimming, validation, missing records and the public
 web page. All six passed on **7 December 2026**.
 
+On **15 December 2026**, the Clear filters contribution passed JavaScript syntax
+and HTML control checks. The six backend integration tests were not rerun for
+this frontend-only change; the earlier result above remains dated 7 December.
+
 For a separate real-process and restart-persistence check after building:
 
 ```sh
@@ -158,20 +163,19 @@ python3 verify_runtime.py
 On Windows, `python verify_runtime.py` works when Python is on PATH. The script
 uses a temporary database and does not change the normal planner data.
 
-## Team contributions and remaining collaboration
+## Team contributions
 
-The initial implementation, interface, tests and documentation were prepared
-by Rana (72546), with AI assistance. Eyüp's semester-project contribution and
-the corresponding reviewed and merged Pull Request are **pending**.
-The team names identify the planned team; they are not a claim that both have
-already implemented the project.
+- **Rana Betül Karahan — 72546:** initial application, REST API, persistent H2
+  storage, interface, integration tests and documentation, with AI assistance;
+  review and merge of the partner contribution.
+- **Eyüp Ensar Demirel — 74062:** implemented the **Clear filters** button and
+  its JavaScript handler in `index.html` and `app.js`. It resets the search,
+  priority, progress and overdue-only controls, then reloads the task list.
 
-A suitable distinct partner feature is a **Clear filters** button that resets
-the search, priority, progress and overdue-only controls, then reloads the list.
-The partner should implement and commit that work using their own account,
-open a Pull Request and have it reviewed and merged. Record the actual feature,
-author and merged PR URL here after it is complete. Earlier assignment PRs do
-not document collaboration in this new semester project.
+Eyüp submitted two commits from his own fork. The contribution was reviewed
+and merged into this repository through
+[Pull Request #1](https://github.com/RanaKarahan72546/semester-study-planner/pull/1)
+on **15 December 2026**. The PR history records the actual authorship and merge.
 
 Both students must understand the submitted implementation. AI assistance in
 development is disclosed and does not establish individual competence.
