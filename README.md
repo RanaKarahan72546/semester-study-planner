@@ -167,9 +167,27 @@ python3 verify_runtime.py
 On Windows, `python verify_runtime.py` works when Python is on PATH. The script
 uses a temporary database and does not change the normal planner data.
 
-The Clear filters change also passed JavaScript syntax and HTML control
-checks. Browser interaction and screenshots are separate from the backend
-and HTTP results above.
+The real browser checks also passed on **15 December 2026**: creating tasks,
+combined filters, clearing every filter, editing, completing and reopening,
+deleting, blank-title validation, database-backed reload and no JavaScript
+page errors. These checks used an isolated browser and temporary fictional
+data. See [the browser verification report](doc/browser-verification.json).
+
+## Screenshots
+
+These are actual captures of the running application with fictional data.
+
+### Overview and dashboard
+
+![Study Planner overview](doc/01-overview.png)
+
+### Combined filters
+
+![Search, progress, priority and overdue filters](doc/02-combined-filters.png)
+
+### Editing an existing task
+
+![Task editing form](doc/03-edit-task.png)
 
 ## Team contributions
 
@@ -194,7 +212,12 @@ This version provides a reproducible **local demonstration**, not a public
 deployment. The lecturer must accept the local demonstration route where that
 agreement is required. Public deployment is mandatory for grades above 3.5.
 
-After the collaboration evidence and demonstration arrangements are complete,
+Follow the [demonstration and study guide](doc/DEMONSTRATION.md) for the exact
+startup steps, classroom walkthrough and code explanation. The local demo
+address is **http://localhost:8080/** while the application is running on your
+computer; this is not an Internet-accessible hosted URL.
+
+After the demonstration arrangements are complete,
 submit this semester project's GitHub repository URL in **Semester Project –
 Team Project IT**. If the application is deployed publicly, also include its
 working application URL. The presentation and earlier laboratory assignments
