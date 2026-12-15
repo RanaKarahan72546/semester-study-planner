@@ -148,13 +148,17 @@ the actual values dynamically. Executable request examples are in
 `mvn clean verify` runs six integration tests against an isolated in-memory H2
 database. They cover CRUD, combined filters, overdue boundaries, dashboard
 totals, optional fields, trimming, validation, missing records and the public
-web page. All six passed on **7 December 2026**.
+web page. All six were rerun successfully on **15 December 2026**: zero
+failures, zero errors and zero skipped tests.
 
-On **15 December 2026**, the Clear filters contribution passed JavaScript syntax
-and HTML control checks. The six backend integration tests were not rerun for
-this frontend-only change; the earlier result above remains dated 7 December.
+The current Java sources were also compiled and run as a real application.
+Seven HTTP scenarios passed, including a complete process stop and restart
+with the same H2 database. The saved task remained available after restart.
+The verification used temporary fictional data and did not change normal
+planner data. The source snapshot, test cases and compiler-environment details
+are recorded in [the verification report](doc/verification-2026-12-15.json).
 
-For a separate real-process and restart-persistence check after building:
+For a real-process and restart-persistence check after building:
 
 ```sh
 python3 verify_runtime.py
@@ -162,6 +166,10 @@ python3 verify_runtime.py
 
 On Windows, `python verify_runtime.py` works when Python is on PATH. The script
 uses a temporary database and does not change the normal planner data.
+
+The Clear filters change also passed JavaScript syntax and HTML control
+checks. Browser interaction and screenshots are separate from the backend
+and HTTP results above.
 
 ## Team contributions
 
