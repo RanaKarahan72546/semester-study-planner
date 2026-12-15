@@ -98,5 +98,6 @@ byId('task-form').addEventListener('submit',event=>{
 });
 byId('cancel').addEventListener('click',resetForm);
 byId('filters').addEventListener('submit',event=>{event.preventDefault();run(async()=>{},'Filters applied.');});
+byId('clear-filters').addEventListener('click',()=>{byId('filters').reset();run(async()=>{},'Filters cleared.');});
 byId('refresh').addEventListener('click',()=>run(async()=>{},'Latest tasks loaded.'));
 run(async()=>{});
